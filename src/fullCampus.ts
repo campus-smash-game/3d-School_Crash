@@ -55,6 +55,7 @@ import { createHumanitiesUpperApproach, HUMANITIES_UPPER_ROADS } from './humanit
 import { createHumanities6Landmark, HUMANITIES6_ID } from './humanities6Landmark';
 import { createHumanities7Landmark, HUMANITIES7_ID } from './humanities7Landmark';
 import * as THREE from 'three';
+import {canopyGeometry} from './treeAppearance';
 import {createDamageUpdates,type VisualChanges} from './visualUpdates';
 import type {TerrainCut,TerrainHeightSampler} from './terrain';
 import type { BreakableSpec, StaticSpec } from './scene';
@@ -1104,11 +1105,13 @@ export function* createFullCampusSteps(scene: THREE.Scene, data: CampusData, hei
   yield '건물과 도로 준비 중';
   const trunkGeometry = new THREE.CylinderGeometry(.19, .31, 1, 5);
   yield '건물과 도로 준비 중';
-  const crownGeometry = new THREE.IcosahedronGeometry(1, 0);
+  const crownGeometry = canopyGeometry();
   yield '건물과 도로 준비 중';
   const trunkMaterial = new THREE.MeshStandardMaterial({ color: 0x695a43, roughness: 1 });
+  trunkMaterial.name = 'tree-bark';
   yield '건물과 도로 준비 중';
   const leafMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
+  leafMaterial.name = 'leaf-canopy';
   yield '건물과 도로 준비 중';
   for (const list of treeBatches.values()) {
     yield '건물과 도로 준비 중';

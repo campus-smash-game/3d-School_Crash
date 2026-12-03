@@ -9,7 +9,7 @@ import {ConvexGeometry} from 'three/examples/jsm/geometries/ConvexGeometry.js';
 import RAPIER from '@dimforge/rapier3d-compat';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),out=path.join(root,'artifacts/coordinate-test'),sourceHashes=[];await mkdir(out,{recursive:true});
-for(const name of ['coordinates','physics','scene']){
+for(const name of ['coordinates','physics','treeAppearance','scene']){
   const source=await readFile(path.join(root,`src/${name}.ts`),'utf8'),compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
   sourceHashes.push({file:`src/${name}.ts`,sha256:createHash('sha256').update(source).digest('hex')});
   await writeFile(path.join(out,`${name}.mjs`),compiled.replace(/from (['"])(\.\/[\w-]+)\1/g,"from '$2.mjs'"));

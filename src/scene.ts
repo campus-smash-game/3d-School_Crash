@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {canopyGeometry} from './treeAppearance';
 
 export type BreakableSpec = {
   mesh: THREE.Mesh;
@@ -228,7 +229,10 @@ export function createCampus(scene: THREE.Scene, options: { full?: boolean } = {
   if (!options.full) for (let i = 0; i < 50; i++) treePoints.push({ x: -50 + rand() * 110, z: -70 - rand() * 45, h: 6 + rand() * 6, color: new THREE.Color(leafColors[i % 6]) });
   for (const x of [-22.8, 22.8]) for (const z of [13, -17]) treePoints.push({ x, z, h: 5.6, color: new THREE.Color(0xab924c) });
   const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.18, .32, 1, 6), material(0x655746), treePoints.length);
-  const foliage = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), material(0xffffff), treePoints.length * 3);
+  trunks.material.name = 'tree-bark';
+  const leaves = material(0xffffff);
+  leaves.name = 'leaf-canopy';
+  const foliage = new THREE.InstancedMesh(canopyGeometry(), leaves, treePoints.length * 3);
   const dummy = new THREE.Object3D();
   treePoints.forEach((t, i) => {
     dummy.position.set(t.x, t.h * .31, t.z); dummy.rotation.set(0, rand(), 0); dummy.scale.set(1, t.h * .62, 1); dummy.updateMatrix(); trunks.setMatrixAt(i, dummy.matrix);

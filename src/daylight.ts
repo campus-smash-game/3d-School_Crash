@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {barkTexture, canopyTexture} from './treeAppearance';
 
 // A shared distant sky lights glossy surfaces without rendering a second camera.
 export function outdoorSky() {
@@ -67,8 +68,19 @@ function surfaceTile(pattern: 'grain' | 'pavers' | 'ground') {
 
 export function finishOutdoorSurfaces(world: THREE.Scene) {
   const grain = surfaceTile('grain'), pavers = surfaceTile('pavers'), ground = surfaceTile('ground');
+  let leaves: THREE.Texture | undefined;
+  let bark: THREE.Texture | undefined;
   world.traverse(object => {
     if (!(object instanceof THREE.Mesh) || !(object.material instanceof THREE.MeshStandardMaterial)) return;
+    if (object.material.name === 'tree-bark') {
+      object.material.map = bark ??= barkTexture();
+      return;
+    }
+    if (object.material.name === 'leaf-canopy') {
+      object.material.map = leaves ??= canopyTexture();
+      object.material.alphaTest = .32;
+      return;
+    }
     if (object.userData.role === 'walls' && object.geometry.hasAttribute('uv')) {
       object.material.roughnessMap ??= grain;
       object.material.map ??= grain;

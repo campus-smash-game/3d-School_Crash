@@ -11,7 +11,7 @@ import RAPIER from '@dimforge/rapier3d-compat';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), folder = path.join(root, 'artifacts/runtime-coordinates'), modules = path.join(folder, 'modules');
 await mkdir(modules, { recursive: true });
 const sourceHashes = [];
-for (const name of ['main', 'daylight', 'startup', 'visualUpdates', 'physics', 'cannon', 'traffic', 'coordinates', 'minimap', 'observedBuildingOverrides']) {
+for (const name of ['main', 'daylight', 'treeAppearance', 'startup', 'visualUpdates', 'physics', 'cannon', 'traffic', 'coordinates', 'minimap', 'observedBuildingOverrides']) {
     const source = await readFile(path.join(root, 'src', name + '.ts'), 'utf8');
     sourceHashes.push({ file: 'src/' + name + '.ts', sha256: createHash('sha256').update(source).digest('hex') });
     let code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText.replace(/from (['"])(\.\/[\w-]+)\1/g, "from '$2.mjs'");
